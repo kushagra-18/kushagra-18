@@ -1,0 +1,66 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Kushagra Sharma",
+  "alternateName": "kushagra-18",
+  "jobTitle": "Backend Software Engineer",
+  "description": "Backend engineer building for the agentic web: MCP servers, agent skills and the APIs agents call.",
+  "worksFor": { "@type": "Organization", "name": "Acquia" },
+  "homeLocation": { "@type": "Place", "name": "Gurugram, India" },
+  "email": "mailto:kushagra.sharma4826@gmail.com",
+  "url": "https://github.com/kushagra-18",
+  "sameAs": [
+    "https://github.com/kushagra-18",
+    "https://linkedin.com/in/kushagra18",
+    "https://x.com/i_kushagra"
+  ],
+  "knowsAbout": [
+    "Model Context Protocol", "Agent Skills", "Claude Code", "Distributed systems", "API design",
+    "Go", "TypeScript", "Java", "C++", "PHP", "Python",
+    "NestJS", "Spring Boot", "Laravel", "Next.js", "Node.js",
+    "PostgreSQL", "MySQL", "MongoDB", "Redis", "Elasticsearch", "DuckDB",
+    "Docker", "Kubernetes", "AWS", "Google Cloud", "Cloudflare"
+  ],
+  "owns": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AutoDM",
+      "url": "https://autodm.live",
+      "applicationCategory": "BusinessApplication",
+      "description": "Comment-to-DM, auto replies and AI answers across Instagram, Facebook, TikTok, Threads, X, Telegram and Discord. Official APIs only.",
+      "mcpServer": "https://api.autodm.live/mcp/stream",
+      "install": "claude mcp add --transport http autodm https://api.autodm.live/mcp/stream",
+      "llmsTxt": "https://autodm.live/llms.txt"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "stick-reel",
+      "codeRepository": "https://github.com/kushagra-18/stick-figure-skill",
+      "description": "Agent skill for smooth stick-figure story reels with HyperFrames.",
+      "install": "npx skills add kushagra-18/stick-figure-skill"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "yt-explainer",
+      "codeRepository": "https://github.com/kushagra-18/yt-explainer",
+      "description": "Claude Code skill: one sentence in, a finished Hinglish YouTube video out.",
+      "install": "git clone https://github.com/kushagra-18/yt-explainer ~/.claude/skills/yt-explainer && bash ~/.claude/skills/yt-explainer/setup.sh"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Multi-Model Chat",
+      "codeRepository": "https://github.com/kushagra-18/multi-model-chat",
+      "description": "Chat with GPT, Claude, Gemini, DeepSeek and Perplexity side by side."
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Golyzer",
+      "codeRepository": "https://github.com/kushagra-18/blazeblog-analytics",
+      "description": "Privacy-first analytics microservice in Go with DuckDB."
+    }
+  ],
+  "subjectOf": [
+    { "@type": "Dataset", "name": "GitHub activity", "url": "https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/stats.json" },
+    { "@type": "CreativeWork", "name": "llms.txt", "url": "https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/llms.txt" }
+  ]
+}

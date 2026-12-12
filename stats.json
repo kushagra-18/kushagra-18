@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-12T21:14:05.175Z",
+  "contributions_last_year": 2549,
+  "commits_last_year": 2534,
+  "pull_requests_total": 236,
+  "stars_total": 17,
+  "public_repos": 58,
+  "streak_current_days": 0,
+  "active_days": 188,
+  "streak_longest_days": 42,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "percent": 50.2
+    },
+    {
+      "name": "TypeScript",
+      "percent": 17.8
+    },
+    {
+      "name": "Python",
+      "percent": 14.1
+    },
+    {
+      "name": "PHP",
+      "percent": 6.1
+    },
+    {
+      "name": "C++",
+      "percent": 5.8
+    },
+    {
+      "name": "Go",
+      "percent": 3.2
+    },
+    {
+      "name": "Other",
+      "percent": 2.7
+    }
+  ]
+}

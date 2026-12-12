@@ -1,0 +1,27 @@
+# Kushagra Sharma (kushagra-18)
+
+> Backend software engineer in Gurugram, India, building for the agentic web: MCP servers, agent skills and the APIs agents call. Engineer at Acquia; builds AutoDM (https://autodm.live).
+
+Kushagra works on backend systems, SaaS platforms and API infrastructure in Go, TypeScript (NestJS), Java (Spring Boot), PHP (Laravel) and C++, with PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch and DuckDB, deployed on Docker, Kubernetes, AWS, Google Cloud and Cloudflare. He ships agent-facing surfaces (MCP servers, Claude Code skills) alongside the APIs.
+
+## Projects
+
+- [AutoDM](https://autodm.live): comment-to-DM, auto replies and AI answers across Instagram, Facebook, TikTok, Threads, X, Telegram and Discord, using official APIs only. Docs for agents: https://autodm.live/llms.txt
+- [AutoDM MCP server](https://api.autodm.live/mcp/stream): streamable HTTP MCP endpoint. Add it with `claude mcp add --transport http autodm https://api.autodm.live/mcp/stream`, then sign in.
+- [stick-reel](https://github.com/kushagra-18/stick-figure-skill): agent skill that makes smooth stick-figure story reels with HyperFrames. Install with `npx skills add kushagra-18/stick-figure-skill`.
+- [yt-explainer](https://github.com/kushagra-18/yt-explainer): Claude Code skill that turns one sentence into a finished Hinglish YouTube video (research, script, voiceover, 2D animation, captions).
+- [Multi-Model Chat](https://github.com/kushagra-18/multi-model-chat): Next.js app to chat with GPT, Claude, Gemini, DeepSeek and Perplexity side by side.
+- [Golyzer](https://github.com/kushagra-18/blazeblog-analytics): privacy-first analytics microservice in Go with DuckDB / MotherDuck.
+
+## Machine-readable
+
+- [profile.json](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/profile.json): structured profile (role, stack, projects, install commands, contact)
+- [stats.json](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/stats.json): GitHub activity numbers, refreshed daily
+- [AGENTS.md](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/AGENTS.md): how this profile repository is built
+
+## Contact
+
+- Email: kushagra.sharma4826@gmail.com
+- LinkedIn: https://linkedin.com/in/kushagra18
+- X: https://x.com/i_kushagra
+- GitHub: https://github.com/kushagra-18
