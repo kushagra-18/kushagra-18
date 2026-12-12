@@ -12,7 +12,7 @@ const USER = 'kushagra-18';
 const ICONS = JSON.parse(readFileSync(join(ROOT, 'scripts/icons.json'), 'utf8'));
 const METRICS = JSON.parse(readFileSync(join(ROOT, 'scripts/metrics.json'), 'utf8'));
 const FONT_B64 = Object.fromEntries(
-  ['IS-R', 'IS-I', 'JBM-400', 'JBM-700'].map((f) => [f, readFileSync(join(ASSETS, 'fonts', f + '.woff2')).toString('base64')]),
+  ['D-700', 'M-400', 'M-600'].map((f) => [f, readFileSync(join(ASSETS, 'fonts', f + '.woff2')).toString('base64')]),
 );
 
 // ─── design tokens ────────────────────────────────────────────────────────────
@@ -32,8 +32,8 @@ const THEMES = {
     glowA: 0.16, glowB: 0.10,
   },
 };
-const SERIF = "'IS', 'Instrument Serif', Georgia, serif";
-const MONO = "'JBM', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+const SERIF = "'D', 'Schibsted Grotesk', system-ui, sans-serif";
+const MONO = "'M', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,7 +42,8 @@ const measure = (text, font, size, tracking = 0) =>
   [...text].reduce((w, ch) => w + (METRICS[font][ch] ?? 0.6) * size + tracking, 0);
 
 function fontFaces(list) {
-  const map = { 'IS-R': ['IS', 'normal', 400], 'IS-I': ['IS', 'italic', 400], 'JBM-400': ['JBM', 'normal', 400], 'JBM-700': ['JBM', 'normal', 700] };
+  // The display face ships as one bold cut, declared at 400 so browsers never synthesize extra weight.
+  const map = { 'D-700': ['D', 'normal', 400], 'M-400': ['M', 'normal', 400], 'M-600': ['M', 'normal', 700] };
   return list
     .map((f) => `@font-face{font-family:'${map[f][0]}';font-style:${map[f][1]};font-weight:${map[f][2]};src:url(data:font/woff2;base64,${FONT_B64[f]}) format('woff2')}`)
     .join('');
@@ -175,9 +176,9 @@ function hero(t) {
     'backend engineer at Acquia',
   ];
   const cycle = nowLines.length * 4;
-  const nowX = 56 + measure('$ now ', 'JBM-400', 13);
+  const nowX = 56 + measure('$ now ', 'M-400', 13);
   const rotating = nowLines.map((line, i) => {
-    const cx = nowX + measure(line, 'JBM-400', 13) + 4;
+    const cx = nowX + measure(line, 'M-400', 13) + 4;
     return `<g class="rot rot${i}" style="animation-delay:${i * 4}s"><text x="${nowX}" y="372" class="mono t" font-size="13">${esc(line)}</text><rect class="cur" x="${cx}" y="361" width="7.5" height="14" rx="1" fill="${t.amber}"/></g>`;
   }).join('');
   const p = (i) => (i / cycle * 100).toFixed(3);
@@ -242,8 +243,8 @@ function hero(t) {
 <circle class="pulse" cx="63" cy="57" r="4" fill="${t.mint}"/><circle cx="63" cy="57" r="4" fill="${t.mint}"/>
 <text x="78" y="61.5" class="mono m" font-size="11.5" letter-spacing="1.6">BACKEND ENGINEER · GURUGRAM, INDIA</text>
 
-<g class="rise" style="animation-delay:.1s"><text x="52" y="166" class="serif t" font-size="96" letter-spacing="-1">${first}</text></g>
-<g class="rise" style="animation-delay:.22s"><text x="52" y="250" class="serif" font-style="italic" font-size="96" letter-spacing="-1" fill="${t.amber}">Sharma</text></g>
+<g class="rise" style="animation-delay:.1s"><text x="52" y="160" class="serif t" font-size="80" letter-spacing="-3">${first}</text></g>
+<g class="rise" style="animation-delay:.22s"><text x="52" y="240" class="serif" font-size="80" letter-spacing="-3" fill="${t.amber}">Sharma</text></g>
 
 <g class="rise" style="animation-delay:.36s">
 <text x="56" y="298" class="mono m" font-size="13.5">I build backends, MCP servers</text>
@@ -253,10 +254,10 @@ function hero(t) {
 ${rotating}
 
 <text x="512" y="70" class="mono f" font-size="10" letter-spacing="1.4">REQUEST PATH</text>
-<text x="868" y="70" text-anchor="end" class="mono f" font-size="10" letter-spacing="1.4"><tspan fill="${t.amber}">● req</tspan>   <tspan fill="${t.mint}">● res</tspan></text>
+<circle cx="806" cy="66.5" r="3" fill="${t.amber}"/><text x="813" y="70" class="mono" font-size="10" fill="${t.amber}">req</text><circle cx="846" cy="66.5" r="3" fill="${t.mint}"/><text x="853" y="70" class="mono" font-size="10" fill="${t.mint}">res</text>
 ${edgeSvg}${nodeSvg}${packets}
 `;
-  return svg(W, H, t, ['IS-R', 'IS-I', 'JBM-400', 'JBM-700'], body, {
+  return svg(W, H, t, ['D-700', 'M-400', 'M-600'], body, {
     title: 'Kushagra Sharma, backend engineer in Gurugram, India. I build backends, MCP servers and skills for AI agents.',
     css: rotCss,
   });
@@ -266,10 +267,10 @@ ${edgeSvg}${nodeSvg}${packets}
 function sectionTitle(t, num, title) {
   const W = 900, H = 60;
   const x = 0;
-  const tw = measure(title, 'IS-R', 32);
-  const body = `<text x="${x}" y="43" class="serif t" font-size="32">${esc(title)}</text>
+  const tw = measure(title, 'D-700', 26, -0.5);
+  const body = `<text x="${x}" y="42" class="serif t" font-size="26" letter-spacing="-.5">${esc(title)}</text>
 <line x1="${x + tw + 18}" y1="36" x2="${W}" y2="36" stroke="${t.border}"/>`;
-  return svg(W, H, t, ['IS-R', 'JBM-400'], body, { title });
+  return svg(W, H, t, ['D-700', 'M-400'], body, { title });
 }
 
 // ─── project cards ────────────────────────────────────────────────────────────
@@ -286,11 +287,11 @@ const PROJECTS = [
 
 function projectCard(t, p, stars) {
   const W = 440, H = 228;
-  const lines = wrap(p.desc, W - 56, 'JBM-400', 12.5).slice(0, 4);
-  const langW = measure(p.lang[0], 'JBM-400', 11.5);
+  const lines = wrap(p.desc, W - 56, 'M-400', 12.5).slice(0, 4);
+  const langW = measure(p.lang[0], 'M-400', 11.5);
   const body = `${bgCard(W, H, t, p.slug, { glow: p.glow, gx: W, gy: 0, gr: 300 })}
 <text x="28" y="44" class="mono ${p.glow === 'mint' ? 'n' : 'a'}" font-size="10.5" letter-spacing="1.6">${esc(p.kicker)}</text>
-<text x="28" y="88" class="serif t" font-size="36" letter-spacing="-.3">${esc(p.name)}</text>
+<text x="28" y="86" class="serif t" font-size="30" letter-spacing="-1">${esc(p.name)}</text>
 <text x="${W - 28}" y="46" text-anchor="end" class="mono m" font-size="16">↗</text>
 ${lines.map((l, i) => `<text x="28" y="${120 + i * 19}" class="mono m" font-size="12.5">${esc(l)}</text>`).join('')}
 <line x1="28" y1="${H - 44}" x2="${W - 28}" y2="${H - 44}" stroke="${t.border}"/>
@@ -299,13 +300,13 @@ ${lines.map((l, i) => `<text x="28" y="${120 + i * 19}" class="mono m" font-size
 ${stars > 0 ? `${starPath(44 + langW + 22, H - 30, 14, t.amber)}
 <text x="${44 + langW + 40}" y="${H - 18}" class="mono m" font-size="11.5">${stars}</text>` : ''}
 <text x="${W - 28}" y="${H - 18}" text-anchor="end" class="mono f" font-size="11.5">${USER}/${p.slug}</text>`;
-  return svg(W, H, t, ['IS-R', 'JBM-400'], body, { title: `${p.name}: ${p.desc}` });
+  return svg(W, H, t, ['D-700', 'M-400'], body, { title: `${p.name}: ${p.desc}` });
 }
 
 function flagshipCard(t) {
   const W = 900, H = 284;
   const desc = 'Auto replies and comment-to-DM for creators on Instagram, Facebook, TikTok, Threads, X, Telegram and Discord. It has an MCP server and a ChatGPT app, so you can set it up just by asking.';
-  const lines = wrap(desc, 390, 'JBM-400', 12.5);
+  const lines = wrap(desc, 390, 'M-400', 12.5);
   const px = 470, py = 28, pw = 402, ph = H - 56;
   const term = [
     [`<tspan fill="${t.muted}">you   ›</tspan> DM everyone who comments "GUIDE"`, 0.4],
@@ -323,7 +324,7 @@ function flagshipCard(t) {
   }).join('');
   const body = `${bgCard(W, H, t, 'autodm', { gx: 0, gy: 0, gr: 420 })}
 <text x="32" y="50" class="mono a" font-size="10.5" letter-spacing="1.6">SAAS · MCP SERVER</text>
-<text x="30" y="108" class="serif t" font-size="56" letter-spacing="-.6">AutoDM</text>
+<text x="31" y="104" class="serif t" font-size="48" letter-spacing="-2">AutoDM</text>
 ${lines.map((l, i) => `<text x="32" y="${142 + i * 19}" class="mono m" font-size="12.5">${esc(l)}</text>`).join('')}
 <text x="32" y="${H - 28}" class="mono a" font-size="12.5" font-weight="700">autodm.live ↗</text>
 <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="12" fill="${t.bg}" stroke="${t.border}"/>
@@ -332,7 +333,7 @@ ${lines.map((l, i) => `<text x="32" y="${142 + i * 19}" class="mono m" font-size
 <line x1="${px}" y1="${py + 34}" x2="${px + pw}" y2="${py + 34}" stroke="${t.border}"/>
 ${tLines}
 <g style="animation:ln5 9s infinite">${checkPath(px + 18, py + ph - 33, 15, t.mint)}<text x="${px + 40}" y="${py + ph - 21}" class="mono n" font-size="11.5">automation created</text></g>`;
-  return svg(W, H, t, ['IS-R', 'JBM-400', 'JBM-700'], body, {
+  return svg(W, H, t, ['D-700', 'M-400', 'M-600'], body, {
     title: 'AutoDM: auto replies and comment-to-DM for 7 platforms, with an MCP server. autodm.live',
     css: css + keyframes + `@keyframes ln5{0%,33%{opacity:0}36%,90%{opacity:1}96%,100%{opacity:0}}`,
   });
@@ -356,7 +357,7 @@ function stack(t) {
     out += `<text x="28" y="${y + 21}" class="mono f" font-size="10.5" letter-spacing="1.6">${label.toUpperCase()}</text>`;
     let x = 150;
     items.forEach(([name, slug], i) => {
-      const tw = measure(name, 'JBM-400', 12.5);
+      const tw = measure(name, 'M-400', 12.5);
       const w = 14 + 16 + 9 + tw + 16;
       const glyph = slug && ICONS[slug]
         ? icon(slug, x + 14, y + 8, 16, iconColor(slug, t))
@@ -366,7 +367,7 @@ function stack(t) {
     });
   });
   const body = `${bgCard(W, H, t, 'stack', { glow: 'mint', gx: W, gy: H, gr: 380 })}${out}`;
-  return svg(W, H, t, ['JBM-400'], body, {
+  return svg(W, H, t, ['M-400'], body, {
     title: 'Stack. ' + STACK.map(([l, items]) => `${l}: ${items.map((i) => i[0]).join(', ')}`).join('. '),
     css: `.chip{animation:rise .6s cubic-bezier(.2,.7,.2,1) backwards}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}`,
   });
@@ -413,7 +414,7 @@ function activity(t, d) {
   const statSvg = stats.map(([l, v, s], i) => {
     const x = 400 + i * 124;
     return `<text x="${x}" y="64" class="mono f" font-size="10" letter-spacing="1.4">${l}</text>
-<text x="${x}" y="104" class="serif t" font-size="38">${esc(v)}</text>
+<text x="${x}" y="102" class="serif t" font-size="30" letter-spacing="-1">${esc(v)}</text>
 <text x="${x}" y="126" class="mono m" font-size="10.5">${esc(s)}</text>`;
   }).join('');
 
@@ -427,15 +428,15 @@ function activity(t, d) {
     bx += w;
     const label = `${l.name} ${l.pct.toFixed(1)}%`;
     legend += `<circle cx="${lx + 4}" cy="${by + 30}" r="4" fill="${col}"/><text x="${lx + 13}" y="${by + 34}" class="mono m" font-size="11">${esc(l.name)} <tspan class="f">${l.pct.toFixed(1)}%</tspan></text>`;
-    lx += 13 + measure(label, 'JBM-400', 11) + 22;
+    lx += 13 + measure(label, 'M-400', 11) + 22;
   });
   const updated = new Date().toISOString().slice(0, 10);
-  const contribW = measure(fmt(d.contributions), 'IS-R', 72);
+  const contribW = measure(fmt(d.contributions), 'D-700', 60, -2);
 
   const body = `${bgCard(W, H, t, 'act', { gx: 0, gy: 0, gr: 420 })}
 <text x="28" y="44" class="mono a" font-size="10.5" letter-spacing="1.6">ACTIVITY · LAST 12 MONTHS</text>
-<text x="26" y="118" class="serif t" font-size="76" letter-spacing="-1.5">${fmt(d.contributions)}</text>
-<text x="${26 + contribW + 6}" y="117" class="mono m" font-size="12">contributions</text>
+<text x="26" y="116" class="serif t" font-size="60" letter-spacing="-2">${fmt(d.contributions)}</text>
+<text x="${26 + contribW + 10}" y="115" class="mono m" font-size="12">contributions</text>
 <text x="28" y="146" class="mono f" font-size="10.5">${fmt(d.totalStars)} stars · ${d.repoCount} public repos · updated ${updated}</text>
 ${statSvg}
 ${months}
@@ -443,7 +444,7 @@ ${cells}
 <defs><clipPath id="barclip"><rect x="28" y="${by}" width="${bw}" height="8" rx="4"/></clipPath></defs>
 <g clip-path="url(#barclip)">${bar}</g>
 ${legend}`;
-  return svg(W, Math.round(by + 52), t, ['IS-R', 'JBM-400'], body, {
+  return svg(W, Math.round(by + 52), t, ['D-700', 'M-400'], body, {
     title: `${d.contributions} contributions in the last year, ${d.commits} commits, ${d.prsAllTime} pull requests, ${d.activeDays} active days, longest streak ${d.longest} days. Languages: ${d.langs.map((l) => `${l.name} ${l.pct.toFixed(0)}%`).join(', ')}.`,
     css: `.c{animation:pop .5s ease-out backwards}@keyframes pop{from{opacity:0}to{opacity:1}}`,
   });
@@ -451,12 +452,12 @@ ${legend}`;
 
 // ─── contact buttons ──────────────────────────────────────────────────────────
 function button(t, label, glyph) {
-  const tw = measure(label, 'JBM-400', 13);
+  const tw = measure(label, 'M-400', 13);
   const W = Math.round(18 + 18 + 10 + tw + 20), H = 44;
   const body = `<rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="22" fill="${t.surface}" stroke="${t.border}"/>
 ${glyph(18, 13, 18)}
 <text x="46" y="27" class="mono t" font-size="13">${esc(label)}</text>`;
-  return svg(W, H, t, ['JBM-400'], body, { title: label });
+  return svg(W, H, t, ['M-400'], body, { title: label });
 }
 
 // ─── main ─────────────────────────────────────────────────────────────────────
