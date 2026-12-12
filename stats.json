@@ -1,13 +1,12 @@
 {
-  "updated": "2026-12-12T21:14:37.786Z",
-  "contributions_last_year": 2549,
-  "commits_last_year": 2534,
-  "pull_requests_total": 43,
+  "updated": "2026-12-12T21:19:22.802Z",
+  "contributions_last_year": 2550,
+  "commits_last_year": 2535,
+  "active_days_last_year": 189,
+  "longest_streak_days": 42,
+  "pull_requests_total": 236,
   "stars_total": 17,
   "public_repos": 58,
-  "streak_current_days": 19,
-  "active_days": 190,
-  "streak_longest_days": 42,
   "languages": [
     {
       "name": "JavaScript",
@@ -34,8 +33,12 @@
       "percent": 3.2
     },
     {
-      "name": "Other",
-      "percent": 2.7
+      "name": "Java",
+      "percent": 1.8
+    },
+    {
+      "name": "Shell",
+      "percent": 0.4
     }
   ]
 }

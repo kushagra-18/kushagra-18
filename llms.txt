@@ -1,8 +1,8 @@
 # Kushagra Sharma (kushagra-18)
 
-> Backend software engineer in Gurugram, India, building for the agentic web: MCP servers, agent skills and the APIs agents call. Engineer at Acquia; builds AutoDM (https://autodm.live).
+> Backend engineer at Acquia, based in Gurugram, India. Builds AutoDM (https://autodm.live) and open-source Claude Code skills. Interested in backends that AI agents can use safely.
 
-Kushagra works on backend systems, SaaS platforms and API infrastructure in Go, TypeScript (NestJS), Java (Spring Boot), PHP (Laravel) and C++, with PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch and DuckDB, deployed on Docker, Kubernetes, AWS, Google Cloud and Cloudflare. He ships agent-facing surfaces (MCP servers, Claude Code skills) alongside the APIs.
+Kushagra works on backend systems, SaaS platforms and API infrastructure in Go, TypeScript (NestJS), Java (Spring Boot), PHP (Laravel) and C++, with PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch and DuckDB, deployed on Docker, Kubernetes, AWS, Google Cloud and Cloudflare. He also builds MCP servers and Claude Code skills.
 
 ## Projects
 
@@ -16,7 +16,7 @@ Kushagra works on backend systems, SaaS platforms and API infrastructure in Go, 
 ## Machine-readable
 
 - [profile.json](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/profile.json): structured profile (role, stack, projects, install commands, contact)
-- [stats.json](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/stats.json): GitHub activity numbers, refreshed daily
+- [stats.json](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/stats.json): GitHub activity numbers, checked daily
 - [AGENTS.md](https://raw.githubusercontent.com/kushagra-18/kushagra-18/main/AGENTS.md): how this profile repository is built
 
 ## Contact
