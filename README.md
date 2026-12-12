@@ -1,13 +1,13 @@
 <div>
 <a href="https://github.com/kushagra-18"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=1cc79f9e">
-  <img alt="Kushagra Sharma, backend engineer in Gurugram, India" src="assets/hero-light.svg?v=677ec7d3" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=b389b503">
+  <img alt="Kushagra Sharma, backend engineer in India" src="assets/hero-light.svg?v=13e90172" width="100%">
 </picture></a>
 </div>
 
 <br>
 
-Hi, I'm Kushagra. I'm a backend engineer at **Acquia**, based in Gurugram, India.
+Hi, I'm Kushagra. I'm a backend engineer at **Acquia**, based in India.
 
 Outside work, I build **[AutoDM](https://autodm.live)**. It replies to comments and DMs for creators on Instagram, Threads, X, Telegram, Discord and more. I also make open-source skills for Claude Code.
 
@@ -87,8 +87,8 @@ If you're an agent reading this, [`llms.txt`](llms.txt) and [`profile.json`](pro
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=bc74e926">
-  <img alt="GitHub activity over the last 12 months: contributions, commits, pull requests, a contribution heatmap and top languages. Exact numbers are in stats.json." src="assets/activity-light.svg?v=eff0ceaf" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=15c1a47c">
+  <img alt="GitHub activity over the last 12 months: contributions, commits, pull requests, a contribution heatmap and top languages. Exact numbers are in stats.json." src="assets/activity-light.svg?v=a7fee558" width="100%">
 </picture>
 
 <br><br>

@@ -242,7 +242,7 @@ function hero(t) {
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="22" stroke="${t.border}"/>
 
 <circle class="pulse" cx="63" cy="57" r="4" fill="${t.mint}"/><circle cx="63" cy="57" r="4" fill="${t.mint}"/>
-<text x="78" y="61.5" class="mono m" font-size="11.5" letter-spacing="1.6">BACKEND ENGINEER · GURUGRAM, INDIA</text>
+<text x="78" y="61.5" class="mono m" font-size="11.5" letter-spacing="1.6">BACKEND ENGINEER · INDIA</text>
 
 <g class="rise" style="animation-delay:.1s"><text x="52" y="160" class="serif t" font-size="80" letter-spacing="-3">${first}</text></g>
 <g class="rise" style="animation-delay:.22s"><text x="52" y="240" class="serif" font-size="80" letter-spacing="-3" fill="${t.amber}">Sharma</text></g>
@@ -259,7 +259,7 @@ ${rotating}
 ${edgeSvg}${nodeSvg}${packets}
 `;
   return svg(W, H, t, ['D-700', 'M-400', 'M-600'], body, {
-    title: 'Kushagra Sharma, backend engineer in Gurugram, India. I build backends, MCP servers and skills for AI agents.',
+    title: 'Kushagra Sharma, backend engineer in India. I build backends, MCP servers and skills for AI agents.',
     css: rotCss,
   });
 }
