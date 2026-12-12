@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = join(ROOT, 'assets');
@@ -484,4 +485,12 @@ writeFileSync(join(ROOT, 'stats.json'), JSON.stringify({
   streak_current_days: data.current, active_days: data.activeDays, streak_longest_days: data.longest,
   languages: data.langs.map((l) => ({ name: l.name, percent: +l.pct.toFixed(1) })),
 }, null, 2) + '\n');
+// Stamp each image URL in the README with a hash of the file, so browsers and GitHub's
+// image cache fetch the new version as soon as an SVG changes.
+const readmePath = join(ROOT, 'README.md');
+const readme = readFileSync(readmePath, 'utf8').replace(/assets\/([\w.-]+\.svg)(\?v=[0-9a-f]+)?/g, (_, file) => {
+  const hash = createHash('sha1').update(readFileSync(join(ASSETS, file))).digest('hex').slice(0, 8);
+  return `assets/${file}?v=${hash}`;
+});
+writeFileSync(readmePath, readme);
 console.log('built', { contributions: data.contributions, commits: data.commits, stars: data.totalStars, langs: data.langs.map((l) => l.name) });
