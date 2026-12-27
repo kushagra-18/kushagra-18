@@ -87,8 +87,8 @@ If you're an agent reading this, [`llms.txt`](llms.txt) and [`profile.json`](pro
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=b116ac70">
-  <img alt="GitHub activity over the last 12 months: contributions, commits, pull requests, a contribution heatmap and top languages. Exact numbers are in stats.json." src="assets/activity-light.svg?v=1b6d4274" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg?v=e3cf1d46">
+  <img alt="GitHub activity over the last 12 months: contributions, commits, pull requests, a contribution heatmap and top languages. Exact numbers are in stats.json." src="assets/activity-light.svg?v=cc4dfc58" width="100%">
 </picture>
 
 <br><br>
